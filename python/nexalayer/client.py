@@ -95,7 +95,7 @@ class NexaLayerClient:
         return self._request("POST", "/account/register", json=payload)
 
     def request_api_key(self, email: str, referral_code: Optional[str] = None) -> dict:
-        """POST /account/request-api-key; first-time emails receive trial credit."""
+        """POST /account/request-api-key; eligible new accounts may receive up to $1 in trial credit, subject to availability."""
         payload = {"email": email}
         if referral_code:
             payload["referral_code"] = referral_code
