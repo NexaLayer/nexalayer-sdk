@@ -97,6 +97,7 @@ export class NexaLayerClient {
     return this.request('POST', '/account/register', body);
   }
 
+  /** POST /account/request-api-key; eligible new accounts may receive up to $1 in trial credit, subject to availability. */
   async requestApiKey(params: { email: string; referral_code?: string }): Promise<unknown> {
     return this.request('POST', '/account/request-api-key', params);
   }
